@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  background: #02030a;
+  color: #00ffff;
+  font-family: 'Orbitron', monospace;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #02030a; }
+::-webkit-scrollbar-thumb { background: rgba(0,255,255,0.3); border-radius: 2px; }
+
+::selection { background: rgba(0,255,255,0.2); }
+
+input, button { font-family: inherit; }

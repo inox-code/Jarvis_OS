@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@tsparticles/react": "^3.0.0",
+    "@tsparticles/slim": "^3.9.1",
+    "framer-motion": "^12.38.0",
+    "react-tsparticles": "^2.12.2",
+    "tsparticles": "^3.9.1"
+  }
+}

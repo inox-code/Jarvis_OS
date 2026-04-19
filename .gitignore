@@ -1,0 +1,30 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+*.pyc
+__pycache__/
+
+# Node
+node_modules/
+jarvis-frontend/node_modules/
+jarvis-frontend/dist/
+jarvis-frontend/dist-ssr/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.sw?
+
+# Env / secrets
+.env
+.env.local

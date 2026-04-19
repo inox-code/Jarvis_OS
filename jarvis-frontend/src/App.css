@@ -1,0 +1,141 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  color: #d4faff;
+  background: #02030a;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  background: #02030a;
+  color: #d4faff;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select { font: inherit; outline: none; }
+button { cursor: pointer; }
+::selection { background: rgba(0,255,255,0.18); }
+
+/* ── Shell ── */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(0,255,255,0.09) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(29,123,246,0.07) 0%, transparent 50%),
+    linear-gradient(180deg, #03050e 0%, #02030a 100%);
+  color: #d4faff;
+}
+
+/* ── Animated grid overlay ── */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.1;
+  background-image:
+    linear-gradient(rgba(0,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gridShift 36s linear infinite;
+}
+
+/* ── Glass card ── */
+.glass-card {
+  border: 1px solid rgba(0,255,255,0.16);
+  box-shadow: 0 0 36px rgba(0,255,255,0.07), inset 0 0 20px rgba(0,255,255,0.05);
+  backdrop-filter: blur(22px);
+  background: rgba(0,8,18,0.78);
+}
+
+.glow-border {
+  border-color: rgba(0,255,255,0.22) !important;
+  box-shadow: 0 0 28px rgba(0,255,255,0.1), inset 0 0 16px rgba(0,255,255,0.07);
+}
+
+/* ── Pulse float ── */
+.pulse-card {
+  animation: panelFloat 7s ease-in-out infinite;
+}
+
+/* ── Holo title glow ── */
+.holo-text {
+  background: linear-gradient(135deg, #00ffff 0%, #7efcff 40%, #1d7bf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(0,255,255,0.5));
+}
+
+/* ── Boot screen ── */
+.boot-screen {
+  background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.96) 50%, #02030a 100%);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #02030a; }
+::-webkit-scrollbar-thumb { background: rgba(0,255,255,0.28); border-radius: 2px; }
+
+/* ── Keyframes ── */
+@keyframes gridShift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 192px 192px, 192px 192px; }
+}
+
+@keyframes panelFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    box-shadow: 0 0 28px rgba(0,255,255,0.07), inset 0 0 14px rgba(0,255,255,0.07);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow: 0 0 44px rgba(0,255,255,0.13), inset 0 0 22px rgba(0,255,255,0.1);
+  }
+}
+
+@keyframes inoxGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(0,255,255,0.4), 0 0 30px rgba(0,255,255,0.15); }
+  50%       { text-shadow: 0 0 20px rgba(0,255,255,0.7), 0 0 60px rgba(0,255,255,0.25); }
+}
+
+/* ── Terminal flicker on load ── */
+@keyframes termFlicker {
+  0%   { opacity: 1; }
+  4%   { opacity: 0.85; }
+  8%   { opacity: 1; }
+  70%  { opacity: 1; }
+  72%  { opacity: 0.9; }
+  74%  { opacity: 1; }
+}
+
+/* ── Processing pulse ── */
+@keyframes processingPulse {
+  0%, 100% { box-shadow: 0 0 28px rgba(240,192,64,0.08), inset 0 0 14px rgba(240,192,64,0.06); }
+  50%       { box-shadow: 0 0 44px rgba(240,192,64,0.18), inset 0 0 22px rgba(240,192,64,0.12); }
+}
+
+/* ── Responding pulse ── */
+@keyframes respondingPulse {
+  0%, 100% { box-shadow: 0 0 28px rgba(0,255,170,0.08), inset 0 0 14px rgba(0,255,170,0.06); }
+  50%       { box-shadow: 0 0 44px rgba(0,255,170,0.18), inset 0 0 22px rgba(0,255,170,0.12); }
+}
+
+/* ── Offline warning blink ── */
+@keyframes offlineBlink {
+  0%, 100% { border-color: rgba(255,85,85,0.22); }
+  50%       { border-color: rgba(255,85,85,0.5); }
+}
